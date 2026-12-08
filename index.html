@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123d35">
+  <meta name="description" content="Tartil AI — assistant de récitation coranique">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>Tartil AI</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">ت</div>
+    <div>
+      <h1>Tartil AI</h1>
+      <p>مُعِينٌ عَلَى التِّلَاوَة · Assistant de récitation</p>
+    </div>
+    <span class="version">V1</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">TON ESPACE DE RÉCITATION</p>
+      <h2>Récite avec attention.</h2>
+      <p>Choisis un verset, récite à voix haute et observe le signal du microphone.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LECTURE</p>
+          <h2>سورة الفاتحة</h2>
+        </div>
+        <span class="pill">Al-Fatiha</span>
+      </div>
+      <label for="verseSelect">Choisir un verset</label>
+      <select id="verseSelect" aria-label="Choisir un verset">
+        <option value="0">Sourate complète</option>
+        <option value="1">Verset 1</option>
+        <option value="2">Verset 2</option>
+        <option value="3">Verset 3</option>
+        <option value="4">Verset 4</option>
+        <option value="5">Verset 5</option>
+        <option value="6">Verset 6</option>
+        <option value="7">Verset 7</option>
+      </select>
+      <div id="arabicText" class="quran-text" lang="ar" dir="rtl">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ
+      </div>
+      <p class="translation" id="verseLabel">Sourate Al-Fatiha — versets 1 à 7</p>
+    </section>
+
+    <section class="panel recitation">
+      <p class="eyebrow">MICROPHONE</p>
+      <h2>Ta récitation</h2>
+      <p class="muted">Installe-toi dans un endroit calme, puis autorise l'accès au microphone.</p>
+      <div class="meter-wrap">
+        <div class="meter-track"><div id="meterBar" class="meter-bar"></div></div>
+        <div class="meter-labels"><span>Niveau sonore</span><strong id="meterValue">0 %</strong></div>
+      </div>
+      <div id="status" class="status" role="status">Microphone désactivé</div>
+      <div class="actions">
+        <button id="startBtn" class="primary">Activer le micro</button>
+        <button id="stopBtn" class="secondary" disabled>Arrêter</button>
+      </div>
+      <div id="recordingInfo" class="recording-info">Aucun enregistrement pour le moment.</div>
+      <audio id="playback" controls hidden></audio>
+    </section>
+
+    <section class="notice">
+      <strong>À savoir — version 1</strong>
+      <p>Tartil AI mesure ici le niveau sonore et peut enregistrer ta voix. Il ne reconnaît pas encore les lettres et ne donne pas de verdict de tajwid. Une analyse automatique devra être testée et validée avec des enseignants qualifiés.</p>
+    </section>
+  </main>
+
+  <footer>تَرْتِيل AI <span>·</span> Première version expérimentale</footer>
+  <script src="app.js"></script>
+</body>
+</html>

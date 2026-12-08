@@ -1,0 +1,11 @@
+{
+  "name": "Tartil AI",
+  "short_name": "Tartil AI",
+  "description": "Assistant de récitation coranique",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7f3",
+  "theme_color": "#123d35",
+  "lang": "fr",
+  "icons": []
+}
